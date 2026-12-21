@@ -4,7 +4,7 @@ One resizable 2×1 home-screen widget shows the connected cellular APN when Andr
 
 ## Build and signed artifacts
 
-Application ID: `net.difilippo.apnselector`. The Kotlin namespace is retained for source compatibility with the widget classes. Android SDK 35 / minimum SDK 26, JDK 17, Gradle 8.11.1.
+Application ID: `net.difilippo.apnselector`. The Kotlin namespace is retained for source compatibility with the widget classes. Android SDK 36 / minimum SDK 26, JDK 17, Gradle 8.11.1.
 
 [Android build and signed release](https://github.com/francescodifilippo/apnselector/actions/workflows/android-ci.yml) runs on pushes to main, pull requests and manual dispatch. The build job runs tests and compiles debug and unsigned release artifacts. On trusted main pushes or manual main runs only, an isolated job signs and verifies:
 
@@ -16,3 +16,5 @@ The `apnselector-unsigned-intermediate` artifact is only an intermediate build o
 Signing keys are provisioned by the private `android-signing` repository and consumed via `ANDROID_SIGNING_BUNDLE`. The public certificate SHA-256 fingerprints are pinned in `scripts/sign_release.py`. A missing or mismatched key fails the signing job; it never falls back to temporary debug signing. Do not rotate or regenerate keys to resolve a build failure. Keep the offline encrypted backup permanently.
 
 If you previously installed the debug application with ID `com.example.apnselector`, this release is a separate Android application. Future upgrades of `net.difilippo.apnselector` must retain the same signing identity and increase versionCode as appropriate. For matching APKs distributed via GitHub and Google Play, enroll the same app signing key in Play App Signing before first publication (the AAB is signed with the separate upload key). Before Play publication, review current target SDK, store listing, privacy, and functional requirements.
+
+Privacy policy: https://francescodifilippo.github.io/apnselector/privacy/

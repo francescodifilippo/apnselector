@@ -20,6 +20,18 @@ class DiagnosticsActivity : AppCompatActivity() {
             text = "APN"
             setOnClickListener { startActivity(Intent(this@DiagnosticsActivity, ApnSettingsActivity::class.java)) }
         })
+        root.addView(Button(this).apply {
+            text = if (java.util.Locale.getDefault().language == "it") "Informativa privacy" else "Privacy policy"
+            setOnClickListener {
+                val url = android.net.Uri.parse("https://francescodifilippo.github.io/apnselector/privacy/")
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, url))
+                } catch (_: android.content.ActivityNotFoundException) {
+                    android.app.AlertDialog.Builder(this@DiagnosticsActivity)
+                        .setMessage(url.toString()).setPositiveButton(android.R.string.ok, null).show()
+                }
+            }
+        })
         setContentView(root)
         ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
