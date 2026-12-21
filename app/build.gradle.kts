@@ -8,7 +8,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.apnselector"
+        applicationId = "net.difilippo.apnselector"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
