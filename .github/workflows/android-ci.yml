@@ -1,4 +1,4 @@
-name: Android APK build
+name: Android build and signed release
 
 on:
   push:
@@ -10,11 +10,13 @@ permissions:
   contents: read
 
 jobs:
-  android:
+  build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
@@ -43,18 +45,78 @@ jobs:
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
         with:
           gradle-version: '8.11.1'
-      - name: Build and test
+      - name: Build debug and run unit tests
         run: gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon --stacktrace
-      - name: Prepare and verify APK
+      - name: Build unsigned release APK and AAB
+        run: gradle :app:assembleRelease :app:bundleRelease --no-daemon --stacktrace
+      - name: Upload unsigned release for signing
+        if: github.repository == 'francescodifilippo/apnselector' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: apnselector-unsigned-intermediate
+          path: |
+            app/build/outputs/apk/release/app-release-unsigned.apk
+            app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 1
+
+  sign:
+    needs: build
+    if: github.repository == 'francescodifilippo/apnselector' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android API using the runner SDK
+        shell: bash
         run: |
           set -euo pipefail
-          mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/apnselector.apk
-          "${ANDROID_SDK_ROOT:-$ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/apnselector.apk
-          (cd dist && sha256sum apnselector.apk > apnselector.apk.sha256)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          # Runner image 20261129.29.1: command-line tools 12.0, platform 35.
+          SDKMGR=""
+          for props in "$SDK_ROOT"/cmdline-tools/*/source.properties; do
+            if [[ -f "$props" ]] && grep -Eq '^Pkg\.Revision[[:space:]]*=[[:space:]]*12\.0[[:space:]]*$' "$props"; then
+              SDKMGR="$(dirname "$props")/bin/sdkmanager"
+              break
+            fi
+          done
+          if [[ -z "$SDKMGR" || ! -x "$SDKMGR" ]]; then
+            echo "::error::Required Android command-line tools 12.0 not installed on runner"
+            exit 1
+          fi
+          "$SDKMGR" --version
+          yes | "$SDKMGR" --licenses >/dev/null || true
+          "$SDKMGR" --install "platforms;android-35" "build-tools;35.0.0"
+          grep -Eq '^Pkg\.Revision[[:space:]]*=[[:space:]]*35\.0\.0[[:space:]]*$' "$SDK_ROOT/build-tools/35.0.0/source.properties"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: apnselector-debug
-          path: dist/
+          name: apnselector-unsigned-intermediate
+          path: unsigned
+      - name: Sign release APK and AAB and verify certificates
+        env:
+          ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
+        run: python3 scripts/sign_release.py
+      - name: Upload installable APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: apnselector-signed-apk
+          path: |
+            dist/apk/apnselector.apk
+            dist/apk/apnselector.apk.sha256
+          if-no-files-found: error
+          retention-days: 45
+      - name: Upload Google Play AAB
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: apnselector-play-aab
+          path: |
+            dist/aab/apnselector.aab
+            dist/aab/apnselector.aab.sha256
           if-no-files-found: error
           retention-days: 45
