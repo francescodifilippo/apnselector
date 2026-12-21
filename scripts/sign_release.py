@@ -95,7 +95,7 @@ def main():
     bundle = load_bundle(os.environ.pop('ANDROID_SIGNING_BUNDLE', ''))
     sdk = os.environ.get('ANDROID_SDK_ROOT') or os.environ.get('ANDROID_HOME')
     require(bool(sdk), 'Android SDK location is unavailable')
-    tools = Path(sdk) / 'build-tools' / '35.0.0'
+    tools = Path(sdk) / 'build-tools' / '36.0.0'
     apk_src = one_file(Path('unsigned'), 'app-release-unsigned.apk')
     aab_src = one_file(Path('unsigned'), 'app-release.aab')
     apk_dir, aab_dir = Path('dist/apk'), Path('dist/aab')
