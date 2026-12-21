@@ -80,7 +80,7 @@ object ApnRepository {
     }
 
     @Suppress("DEPRECATION")
-    private fun connected(context: Context): ConnectionApn {
+    fun connected(context: Context): ConnectionApn {
         val manager = context.getSystemService(ConnectivityManager::class.java)
             ?: return ConnectionApn(emptyList(), "Connectivity service unavailable", 0)
         return try {

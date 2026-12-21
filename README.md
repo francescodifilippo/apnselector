@@ -1,8 +1,6 @@
 # APN Selector
 
-Android home-screen widgets for displaying the connected mobile Internet APN (1×1) and configured APNs with a unique connected match highlighted (4×2). Both open the native APN settings; they do not modify APNs. Open APN Selector from the app launcher for permission controls and read-only diagnostics.
-
-Android 11+ restricts access to the APN database for modern-target apps, even with phone permission. APN Selector attempts subscription-specific provider reads and separately checks the public legacy cellular NetworkInfo metadata, where a device may expose the connected APN. If the device withholds the configured list or the connected APN, the widgets report this explicitly. A preferred APN, when accessible, is labeled separately; it is not proof of an active data connection. Network callbacks refresh the widgets while the app process is running; periodic updates and returning from APN settings also refresh them. No root, ADB, Shizuku, accessibility service or privileged permission is needed for the available functionality.
+One resizable 2×1 home-screen widget shows the connected cellular APN when Android exposes it through network metadata. Tap it to open native APN settings. No privileged APN database access is needed for widget updates. If the APN is unavailable, the widget displays a dash.
 
 ## Build and signed artifacts
 

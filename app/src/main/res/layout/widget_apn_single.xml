@@ -7,24 +7,12 @@
     android:gravity="center"
     android:orientation="vertical"
     android:padding="4dp">
-    <TextView
-        android:id="@+id/single_apn_name"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:ellipsize="end"
-        android:maxLines="2"
-        android:text="@string/loading"
-        android:textColor="@color/widget_text_on_color"
-        android:textStyle="bold"
-        android:textSize="12sp" />
-    <TextView
-        android:id="@+id/single_status"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:maxLines="1"
-        android:ellipsize="end"
-        android:textColor="@color/widget_text_on_color"
-        android:textSize="10sp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:text="APN" android:textColor="#FFFFFF"
+        android:textSize="16sp" android:textStyle="bold" />
+    <TextView android:id="@+id/single_apn_name" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:gravity="center" android:text="—"
+        android:textColor="#FFFFFF" android:textSize="12sp" android:maxLines="2"
+        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="8sp"
+        android:autoSizeMaxTextSize="12sp" android:autoSizeStepGranularity="1sp" />
 </LinearLayout>
