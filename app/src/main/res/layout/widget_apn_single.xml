@@ -7,22 +7,24 @@
     android:gravity="center"
     android:orientation="vertical"
     android:padding="4dp">
-
-    <ImageView
-        android:id="@+id/single_icon"
-        android:layout_width="@dimen/widget_single_icon_size"
-        android:layout_height="@dimen/widget_single_icon_size"
-        android:contentDescription="@string/active"
-        android:src="@drawable/ic_check_white" />
-
     <TextView
         android:id="@+id/single_apn_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center"
         android:ellipsize="end"
+        android:maxLines="2"
+        android:text="@string/loading"
+        android:textColor="@color/widget_text_on_color"
+        android:textStyle="bold"
+        android:textSize="12sp" />
+    <TextView
+        android:id="@+id/single_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:gravity="center"
         android:maxLines="1"
+        android:ellipsize="end"
         android:textColor="@color/widget_text_on_color"
-        android:textSize="@dimen/widget_single_text_size" />
-
+        android:textSize="10sp" />
 </LinearLayout>

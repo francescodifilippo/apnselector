@@ -4,9 +4,9 @@
 
     <!-- Widget names -->
     <string name="widget_list_name">APN List</string>
-    <string name="widget_list_description">Shows all device APNs with the active one highlighted</string>
-    <string name="widget_single_name">APN Monitor</string>
-    <string name="widget_single_description">Monitors a single APN active/inactive status</string>
+    <string name="widget_list_description">Shows configured APNs when accessible, and the connected APN when available</string>
+    <string name="widget_single_name">Active APN</string>
+    <string name="widget_single_description">Shows the connected APN, when Android exposes it</string>
 
     <!-- Config activity -->
     <string name="config_title">Configure APN Widget</string>

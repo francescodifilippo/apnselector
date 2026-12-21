@@ -4,36 +4,42 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_background"
     android:orientation="vertical"
-    android:padding="@dimen/widget_padding">
-
+    android:padding="8dp">
     <TextView
         android:id="@+id/widget_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="@dimen/widget_item_padding_horizontal"
-        android:paddingEnd="@dimen/widget_item_padding_horizontal"
-        android:paddingTop="4dp"
-        android:paddingBottom="4dp"
         android:text="@string/app_name"
         android:textColor="@color/widget_text"
-        android:textSize="@dimen/widget_item_text_size"
+        android:textSize="14sp"
         android:textStyle="bold" />
-
-    <ListView
-        android:id="@+id/apn_list_view"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:divider="@null"
-        android:dividerHeight="0dp" />
-
     <TextView
-        android:id="@+id/empty_view"
+        android:id="@+id/widget_status"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:text="@string/no_apn_found"
-        android:textColor="@color/widget_text_secondary"
-        android:textSize="@dimen/widget_item_text_size"
-        android:visibility="gone" />
-
+        android:layout_height="wrap_content"
+        android:text="@string/loading"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:textColor="@color/widget_text"
+        android:textSize="12sp" />
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <ListView
+            android:id="@+id/apn_list_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:divider="@null"
+            android:dividerHeight="0dp" />
+        <TextView
+            android:id="@+id/empty_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:text="@string/loading"
+            android:textColor="@color/widget_text"
+            android:textSize="12sp" />
+    </FrameLayout>
 </LinearLayout>
