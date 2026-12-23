@@ -8,9 +8,9 @@ import android.net.wifi.WifiInfo
 import android.os.Build
 
 object WidgetState {
-    const val DEFAULT = 0xff1565c0.toInt()
-    const val OPEN = 0xffc62828.toInt()
-    const val WEAK = 0xfffbc02d.toInt()
+    val DEFAULT = 0xff1565c0.toInt()
+    val OPEN = 0xffc62828.toInt()
+    val WEAK = 0xfffbc02d.toInt()
     val palette = listOf(DEFAULT, 0xff008577.toInt(), 0xff6a1b9a.toInt(), 0xff455a64.toInt(), 0xffef6c00.toInt(), 0xff37474f.toInt(), 0xff2e7d32.toInt())
     fun prefs(c: Context) = c.getSharedPreferences("apn_widget", Context.MODE_PRIVATE)
     @Synchronized fun remember(c: Context, name: String) {
@@ -24,7 +24,7 @@ object WidgetState {
     fun security(type: Int): Int = when(type) {
         0 -> 1
         1 -> 2
-        2,3,4,5,6,7,8,9,10,11,12,13 -> 3
+        2,3,4,5,6,7,8,9,10,11,12 -> 3
         else -> 0
     }
     fun read(c: Context, connection: ConnectionApn): State {

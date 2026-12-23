@@ -28,7 +28,7 @@ class ApnSingleWidgetProvider : AppWidgetProvider() {
             views.setTextViewText(R.id.single_apn_name, (state.name ?: "—") + if(state.cached) " ·" else "")
             views.setTextColor(R.id.single_apn_name,fg)
             views.setTextColor(R.id.apn_title,fg)
-            views.setTextColor(R.id.wifi_icon,fg)
+            views.setInt(R.id.wifi_icon,"setColorFilter",fg)
             views.setTextColor(R.id.warning_icon,fg)
             views.setViewVisibility(R.id.wifi_icon,if(state.wifi) View.VISIBLE else View.INVISIBLE)
             views.setTextViewText(R.id.warning_icon,if(state.security == 0) "?" else "⚠")
