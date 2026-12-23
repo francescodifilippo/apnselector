@@ -1,20 +1,47 @@
 # APN Selector
 
-One resizable 2×1 home-screen widget shows the connected cellular APN when Android exposes it through network metadata. Tap it to open native APN settings. No privileged APN database access is needed for widget updates. If the APN is unavailable, the widget displays a dash.
+A lightweight Android home-screen widget to display the APN currently in use.
 
-## Build and signed artifacts
+[![Android build](https://github.com/francescodifilippo/apnselector/actions/workflows/android-ci.yml/badge.svg)](https://github.com/francescodifilippo/apnselector/actions/workflows/android-ci.yml)
 
-Application ID: `net.difilippo.apnselector`. The Kotlin namespace is retained for source compatibility with the widget classes. Android SDK 36 / minimum SDK 26, JDK 17, Gradle 8.11.1.
+## Features
 
-[Android build and signed release](https://github.com/francescodifilippo/apnselector/actions/workflows/android-ci.yml) runs on pushes to main, pull requests and manual dispatch. The build job runs tests and compiles debug and unsigned release artifacts. On trusted main pushes or manual main runs only, an isolated job signs and verifies:
+- Displays the active cellular Access Point Name (APN).
+- Compact, resizable 2 × 1 home-screen widget.
+- Tap the widget to open Android's APN settings.
+- No root access, account, advertising or analytics required.
 
-- `apnselector-signed-apk`: `apnselector.apk` and SHA-256 checksum, using APN Selector's app signing key. Install directly on Android.
-- `apnselector-play-aab`: `apnselector.aab` and SHA-256 checksum, using the common Google Play upload key. Upload the AAB to Play Console after satisfying current Play requirements.
+## Installation
 
-The `apnselector-unsigned-intermediate` artifact is only an intermediate build output, not an installable release, and expires after one day. Signed artifacts have 45-day retention. No automatic Play Store publication is configured. Pull requests cannot access signing secrets. Gradle never receives the secret.
+Download the signed APK from the latest successful [Android build](https://github.com/francescodifilippo/apnselector/actions/workflows/android-ci.yml). Select the `apnselector-signed-apk` artifact, extract the ZIP and install the APK. GitHub may require you to sign in to download artifacts.
 
-Signing keys are provisioned by the private `android-signing` repository and consumed via `ANDROID_SIGNING_BUNDLE`. The public certificate SHA-256 fingerprints are pinned in `scripts/sign_release.py`. A missing or mismatched key fails the signing job; it never falls back to temporary debug signing. Do not rotate or regenerate keys to resolve a build failure. Keep the offline encrypted backup permanently.
+Requires Android 8.0 (API 26) or later.
 
-If you previously installed the debug application with ID `com.example.apnselector`, this release is a separate Android application. Future upgrades of `net.difilippo.apnselector` must retain the same signing identity and increase versionCode as appropriate. For matching APKs distributed via GitHub and Google Play, enroll the same app signing key in Play App Signing before first publication (the AAB is signed with the separate upload key). Before Play publication, review current target SDK, store listing, privacy, and functional requirements.
+## Usage
 
-Privacy policy: https://francescodifilippo.github.io/apnselector/privacy/
+1. Touch and hold an empty area of your home screen.
+2. Open the widget picker and find **APN Selector**.
+3. Add the widget and resize it as desired.
+4. Tap it to open the system APN settings.
+
+Android controls access to cellular network information. If the current APN is unavailable, the widget displays a dash. Availability may vary by device, Android version and network connection. APN Selector does not modify APN settings directly.
+
+## Privacy
+
+Network information is processed locally. The app does not collect or transmit personal data. See the [privacy policy](https://francescodifilippo.github.io/apnselector/privacy/).
+
+## Building from source
+
+The project uses Kotlin, Android SDK 36, JDK 17 and Gradle 8.11.1.
+
+```sh
+git clone https://github.com/francescodifilippo/apnselector.git
+cd apnselector
+gradle :app:assembleDebug
+```
+
+Install the required Android SDK and Gradle before building. The debug APK is generated in `app/build/outputs/apk/debug/`.
+
+## Feedback
+
+Report bugs or suggest improvements through [GitHub Issues](https://github.com/francescodifilippo/apnselector/issues). When reporting a widget issue, include your Android version and device model, but avoid sharing private network information.
