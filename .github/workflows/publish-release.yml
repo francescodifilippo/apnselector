@@ -1,0 +1,44 @@
+name: Publish signed APK
+on:
+  workflow_dispatch:
+    inputs:
+      build_run:
+        description: Successful Android build run ID
+        required: true
+        type: string
+      version:
+        description: Version without v prefix
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency: publish-release
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'francescodifilippo/apnselector'
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: ${{ inputs.build_run }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Verify build provenance and publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUN" =~ ^[0-9]+$ && "$VERSION" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+          META=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN")
+          jq -e '.conclusion=="success" and .head_branch=="main" and .workflow_id==462260423 and (.event=="push" or .event=="workflow_dispatch")' <<<"$META"
+          SHA=$(jq -r .head_sha <<<"$META")
+          BUILD=$(gh api "repos/$GITHUB_REPOSITORY/contents/app/build.gradle.kts?ref=$SHA" --jq .content | base64 -d)
+          grep -F "versionName = \"$VERSION\"" <<<"$BUILD"
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n apnselector-signed-apk -D release
+          cd release
+          sha256sum -c apnselector.apk.sha256
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          "$SDK/build-tools/36.0.0/apksigner" verify --print-certs apnselector.apk | tee cert.txt
+          grep -Fi '71dafbbe7cde188faff6b5c86fafc04e366494a70136c737268166172f6e6f73' cert.txt
+          mv apnselector.apk "apnselector-$VERSION.apk"
+          sha256sum "apnselector-$VERSION.apk" > "apnselector-$VERSION.apk.sha256"
+          gh release create "v$VERSION" "apnselector-$VERSION.apk" "apnselector-$VERSION.apk.sha256" --repo "$GITHUB_REPOSITORY" --target "$SHA" --title "APN Selector $VERSION" --generate-notes
