@@ -14,7 +14,7 @@ A lightweight Android home-screen widget to display the APN currently in use.
 
 ## Installation
 
-Download the signed APK from the latest successful [Android build](https://github.com/francescodifilippo/apnselector/actions/workflows/android-ci.yml). Select the `apnselector-signed-apk` artifact, extract the ZIP and install the APK. GitHub may require you to sign in to download artifacts.
+Download the signed APK from the [latest release](https://github.com/francescodifilippo/apnselector/releases/latest). Install the APK on your Android device. A SHA-256 checksum is provided alongside the APK.
 
 Requires Android 8.0 (API 26) or later.
 
