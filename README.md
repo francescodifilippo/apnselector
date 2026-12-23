@@ -7,6 +7,7 @@ A lightweight Android home-screen widget to display the APN currently in use.
 ## Features
 
 - Displays the active cellular Access Point Name (APN).
+- Wi-Fi indicator, security warnings when Android exposes security information, and customizable APN colors.
 - Compact, resizable 2 × 1 home-screen widget.
 - Tap the widget to open Android's APN settings.
 - No root access, account, advertising or analytics required.
@@ -25,6 +26,8 @@ Requires Android 8.0 (API 26) or later.
 4. Tap it to open the system APN settings.
 
 Android controls access to cellular network information. If the current APN is unavailable, the widget displays a dash. Availability may vary by device, Android version and network connection. APN Selector does not modify APN settings directly.
+
+When Wi-Fi is active, a dot after the APN indicates the last known cellular APN. A question mark indicates unknown Wi-Fi security. Android may not expose the exact WPA generation or cipher. APN colors can be configured in the app; the list contains observed and manually entered APNs.
 
 ## Privacy
 

@@ -15,16 +15,20 @@ object WidgetUpdateHelper {
     fun refresh(context: Context, pending: BroadcastReceiver.PendingResult? = null) {
         val app = context.applicationContext
         worker.execute {
+            try { refreshNow(app) } finally { pending?.finish() }
+        }
+    }
+
+    @Synchronized fun refreshNow(app: Context) {
             try {
                 val manager = AppWidgetManager.getInstance(app)
                 val singles = manager.getAppWidgetIds(ComponentName(app, ApnSingleWidgetProvider::class.java))
-                if (singles.isEmpty()) return@execute
+                if (singles.isEmpty()) return
                 val snapshot = ApnRepository.connected(app)
                 singles.forEach { id -> runCatching { ApnSingleWidgetProvider.updateWidget(app, manager, id, snapshot) }.onFailure { android.util.Log.w("ApnWidget", "Single update failed", it) } }
             } catch (e: Exception) {
                 android.util.Log.w("ApnWidget", "Refresh failed", e)
-            } finally { pending?.finish() }
-        }
+            }
     }
 
     fun requestBroadcast(context: Context) {

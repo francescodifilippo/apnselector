@@ -36,6 +36,7 @@ class ApnSettingsActivity : Activity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         WidgetUpdateHelper.requestBroadcast(this)
+        com.example.apnselector.util.RefreshWorker.followUp(this)
         finish()
     }
 

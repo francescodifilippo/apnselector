@@ -1,0 +1,26 @@
+package com.example.apnselector.util
+
+import android.content.Context
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import androidx.work.*
+import com.example.apnselector.widget.ApnSingleWidgetProvider
+import java.util.concurrent.TimeUnit
+
+class RefreshWorker(c: Context, params: WorkerParameters): Worker(c,params) {
+    override fun doWork(): Result {
+        WidgetUpdateHelper.refreshNow(applicationContext)
+        return Result.success()
+    }
+    companion object {
+        fun schedule(c: Context) {
+            val ids = AppWidgetManager.getInstance(c).getAppWidgetIds(ComponentName(c,ApnSingleWidgetProvider::class.java))
+            if(ids.isEmpty()) return
+            WorkManager.getInstance(c).enqueueUniquePeriodicWork("apn-refresh", ExistingPeriodicWorkPolicy.KEEP, PeriodicWorkRequestBuilder<RefreshWorker>(15,TimeUnit.MINUTES).build())
+        }
+        fun cancel(c: Context) { WorkManager.getInstance(c).cancelUniqueWork("apn-refresh") }
+        fun followUp(c: Context) {
+            WorkManager.getInstance(c).enqueueUniqueWork("apn-followup",ExistingWorkPolicy.REPLACE,OneTimeWorkRequestBuilder<RefreshWorker>().setInitialDelay(3,TimeUnit.SECONDS).build())
+        }
+    }
+}
