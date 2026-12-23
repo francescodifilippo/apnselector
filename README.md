@@ -48,3 +48,7 @@ Install the required Android SDK and Gradle before building. The debug APK is ge
 ## Feedback
 
 Report bugs or suggest improvements through [GitHub Issues](https://github.com/francescodifilippo/apnselector/issues). When reporting a widget issue, include your Android version and device model, but avoid sharing private network information.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
