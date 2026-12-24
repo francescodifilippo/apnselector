@@ -50,10 +50,10 @@ jobs:
       - name: Build unsigned release APK and AAB
         run: gradle :app:assembleRelease :app:bundleRelease --no-daemon --stacktrace
       - name: Upload unsigned release for signing
-        if: github.repository == 'francescodifilippo/apnselector' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        if: github.repository == 'francescodifilippo/netblem' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: apnselector-unsigned-intermediate
+          name: netblem-unsigned-intermediate
           path: |
             app/build/outputs/apk/release/app-release-unsigned.apk
             app/build/outputs/bundle/release/app-release.aab
@@ -62,7 +62,7 @@ jobs:
 
   sign:
     needs: build
-    if: github.repository == 'francescodifilippo/apnselector' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: github.repository == 'francescodifilippo/netblem' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -96,7 +96,7 @@ jobs:
           grep -Eq '^Pkg\.Revision[[:space:]]*=[[:space:]]*36\.0\.0[[:space:]]*$' "$SDK_ROOT/build-tools/36.0.0/source.properties"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: apnselector-unsigned-intermediate
+          name: netblem-unsigned-intermediate
           path: unsigned
       - name: Sign release APK and AAB and verify certificates
         env:
@@ -105,18 +105,18 @@ jobs:
       - name: Upload installable APK
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: apnselector-signed-apk
+          name: netblem-signed-apk
           path: |
-            dist/apk/apnselector.apk
-            dist/apk/apnselector.apk.sha256
+            dist/apk/netblem.apk
+            dist/apk/netblem.apk.sha256
           if-no-files-found: error
           retention-days: 45
       - name: Upload Google Play AAB
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: apnselector-play-aab
+          name: netblem-play-aab
           path: |
-            dist/aab/apnselector.aab
-            dist/aab/apnselector.aab.sha256
+            dist/aab/netblem.aab
+            dist/aab/netblem.aab.sha256
           if-no-files-found: error
           retention-days: 45

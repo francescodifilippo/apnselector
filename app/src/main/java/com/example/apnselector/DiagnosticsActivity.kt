@@ -23,7 +23,7 @@ class DiagnosticsActivity : AppCompatActivity() {
         root.addView(Button(this).apply {
             text = if (java.util.Locale.getDefault().language == "it") "Informativa privacy" else "Privacy policy"
             setOnClickListener {
-                val url = android.net.Uri.parse("https://francescodifilippo.github.io/apnselector/privacy/")
+                val url = android.net.Uri.parse("https://francescodifilippo.github.io/netblem/privacy/")
                 try {
                     startActivity(Intent(Intent.ACTION_VIEW, url))
                 } catch (_: android.content.ActivityNotFoundException) {

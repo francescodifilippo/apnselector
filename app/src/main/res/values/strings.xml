@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">APN Selector</string>
+    <string name="app_name">Netblem</string>
 
     <!-- Widget names -->
     <string name="widget_list_name">APN List</string>

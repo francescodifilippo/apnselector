@@ -9,8 +9,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-PACKAGE = 'net.difilippo.apnselector'
-REPOSITORY = 'francescodifilippo/apnselector'
+PACKAGE = 'net.difilippo.netblem'
+REPOSITORY = 'francescodifilippo/netblem'
 # Public certificate fingerprints recorded by the signing manager at installation.
 APP_CERT = '71dafbbe7cde188faff6b5c86fafc04e366494a70136c737268166172f6e6f73'
 UPLOAD_CERT = '83cb18c2fb2bac7267fcc79aeaa463b9eb9dc82f99f6b5daca3f6be73ba5d589'
@@ -45,7 +45,7 @@ def load_bundle(raw):
     require(bool(raw), 'Missing ANDROID_SIGNING_BUNDLE; release signing refused')
     bundle = json.loads(raw)
     require(set(bundle) == {'schema', 'repository', 'application_id', 'app_signing', 'play_upload'}, 'Unrecognized signing bundle schema')
-    require(bundle['schema'] == 1 and bundle['repository'] == REPOSITORY and bundle['application_id'] == PACKAGE, 'Signing bundle belongs to another application')
+    require(bundle['schema'] == 1 and (bundle['repository'], bundle['application_id']) in {(REPOSITORY, PACKAGE), ('francescodifilippo/apnselector', 'net.difilippo.apnselector')}, 'Signing bundle belongs to another application')
     for key, alias, fingerprint in (('app_signing', 'app-signing', APP_CERT), ('play_upload', 'play-upload', UPLOAD_CERT)):
         item = bundle[key]
         require(isinstance(item, dict) and set(item) == {'alias', 'password', 'pkcs12_base64', 'certificate_sha256'}, 'Invalid key record')
@@ -101,7 +101,7 @@ def main():
     apk_dir, aab_dir = Path('dist/apk'), Path('dist/aab')
     apk_dir.mkdir(parents=True, exist_ok=False)
     aab_dir.mkdir(parents=True, exist_ok=False)
-    apk, aab = apk_dir / 'apnselector.apk', aab_dir / 'apnselector.aab'
+    apk, aab = apk_dir / 'netblem.apk', aab_dir / 'netblem.aab'
     with tempfile.TemporaryDirectory(dir=os.environ.get('RUNNER_TEMP')) as tmp:
         work = Path(tmp)
         app, upload = bundle['app_signing'], bundle['play_upload']

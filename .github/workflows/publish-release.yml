@@ -16,7 +16,7 @@ permissions:
 concurrency: publish-release
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main' && github.repository == 'francescodifilippo/apnselector'
+    if: github.ref == 'refs/heads/main' && github.repository == 'francescodifilippo/netblem'
     runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}
@@ -33,12 +33,12 @@ jobs:
           SHA=$(jq -r .head_sha <<<"$META")
           BUILD=$(gh api "repos/$GITHUB_REPOSITORY/contents/app/build.gradle.kts?ref=$SHA" --jq .content | base64 -d)
           grep -F "versionName = \"$VERSION\"" <<<"$BUILD"
-          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n apnselector-signed-apk -D release
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n netblem-signed-apk -D release
           cd release
-          sha256sum -c apnselector.apk.sha256
+          sha256sum -c netblem.apk.sha256
           SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
-          "$SDK/build-tools/36.0.0/apksigner" verify --print-certs apnselector.apk | tee cert.txt
+          "$SDK/build-tools/36.0.0/apksigner" verify --print-certs netblem.apk | tee cert.txt
           grep -Fi '71dafbbe7cde188faff6b5c86fafc04e366494a70136c737268166172f6e6f73' cert.txt
-          mv apnselector.apk "apnselector-$VERSION.apk"
-          sha256sum "apnselector-$VERSION.apk" > "apnselector-$VERSION.apk.sha256"
-          gh release create "v$VERSION" "apnselector-$VERSION.apk" "apnselector-$VERSION.apk.sha256" --repo "$GITHUB_REPOSITORY" --target "$SHA" --title "APN Selector $VERSION" --generate-notes
+          mv netblem.apk "netblem-$VERSION.apk"
+          sha256sum "netblem-$VERSION.apk" > "netblem-$VERSION.apk.sha256"
+          gh release create "v$VERSION" "netblem-$VERSION.apk" "netblem-$VERSION.apk.sha256" --repo "$GITHUB_REPOSITORY" --target "$SHA" --title "Netblem $VERSION" --generate-notes

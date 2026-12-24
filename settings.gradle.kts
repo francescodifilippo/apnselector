@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "apnselector"
+rootProject.name = "netblem"
 include(":app")
