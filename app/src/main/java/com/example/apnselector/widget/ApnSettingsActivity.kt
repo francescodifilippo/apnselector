@@ -35,8 +35,7 @@ class ApnSettingsActivity : Activity() {
     @Deprecated("Activity result used to refresh widgets upon return from system settings")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        WidgetUpdateHelper.requestBroadcast(this)
-        com.example.apnselector.util.RefreshWorker.followUp(this)
+        com.example.apnselector.util.RefreshWorker.afterSettings(this)
         finish()
     }
 

@@ -19,12 +19,12 @@ object WidgetUpdateHelper {
         }
     }
 
-    @Synchronized fun refreshNow(app: Context) {
+    @Synchronized fun refreshNow(app: Context, force: Boolean = false) {
             try {
                 val manager = AppWidgetManager.getInstance(app)
                 val singles = manager.getAppWidgetIds(ComponentName(app, ApnSingleWidgetProvider::class.java))
                 if (singles.isEmpty()) return
-                val snapshot = ApnRepository.connected(app)
+                val snapshot = CellularApnProbe.resolve(app, force)
                 singles.forEach { id -> runCatching { ApnSingleWidgetProvider.updateWidget(app, manager, id, snapshot) }.onFailure { android.util.Log.w("ApnWidget", "Single update failed", it) } }
             } catch (e: Exception) {
                 android.util.Log.w("ApnWidget", "Refresh failed", e)

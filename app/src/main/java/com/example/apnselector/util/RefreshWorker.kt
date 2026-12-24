@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit
 
 class RefreshWorker(c: Context, params: WorkerParameters): Worker(c,params) {
     override fun doWork(): Result {
-        WidgetUpdateHelper.refreshNow(applicationContext)
+        WidgetUpdateHelper.refreshNow(applicationContext, inputData.getBoolean("force", false))
         return Result.success()
     }
     companion object {
@@ -18,7 +18,10 @@ class RefreshWorker(c: Context, params: WorkerParameters): Worker(c,params) {
             if(ids.isEmpty()) return
             WorkManager.getInstance(c).enqueueUniquePeriodicWork("apn-refresh", ExistingPeriodicWorkPolicy.KEEP, PeriodicWorkRequestBuilder<RefreshWorker>(15,TimeUnit.MINUTES).build())
         }
-        fun cancel(c: Context) { WorkManager.getInstance(c).cancelUniqueWork("apn-refresh") }
+        fun cancel(c: Context) { WorkManager.getInstance(c).cancelUniqueWork("apn-refresh"); WorkManager.getInstance(c).cancelUniqueWork("apn-followup"); WorkManager.getInstance(c).cancelUniqueWork("apn-settings-refresh") }
+        fun afterSettings(c: Context) {
+            WorkManager.getInstance(c).enqueueUniqueWork("apn-settings-refresh", ExistingWorkPolicy.REPLACE, OneTimeWorkRequestBuilder<RefreshWorker>().setInputData(workDataOf("force" to true)).build())
+        }
         fun followUp(c: Context) {
             WorkManager.getInstance(c).enqueueUniqueWork("apn-followup",ExistingWorkPolicy.REPLACE,OneTimeWorkRequestBuilder<RefreshWorker>().setInitialDelay(3,TimeUnit.SECONDS).build())
         }
