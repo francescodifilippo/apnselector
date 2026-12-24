@@ -31,7 +31,7 @@ When Wi-Fi is active, a dot after the APN indicates the last known cellular APN.
 
 ## Privacy
 
-Network information is processed locally. The app does not collect or transmit personal data. See the [privacy policy](https://francescodifilippo.github.io/netblem/privacy/).
+Network information is processed locally. The app does not collect or transmit personal data. See the [privacy policy](https://francescodifilippo.github.io/Netblem/privacy/).
 
 ## Building from source
 
