@@ -36,6 +36,10 @@ class DiagnosticsActivity : AppCompatActivity() {
             text = "APN colors"
             setOnClickListener { showColors() }
         })
+        root.addView(Button(this).apply {
+            text = "Test Cellular APN"
+            setOnClickListener { CellularApnTest(this@DiagnosticsActivity).show() }
+        })
         setContentView(root)
         ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
