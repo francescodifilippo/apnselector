@@ -1,5 +1,7 @@
 # Netblem
 
+<img src="store/graphics/logo.svg" width="96" alt="Netblem logo">
+
 A lightweight Android home-screen widget for active APN, network status and Wi-Fi security.
 
 [![Android build](https://github.com/francescodifilippo/netblem/actions/workflows/android-ci.yml/badge.svg)](https://github.com/francescodifilippo/netblem/actions/workflows/android-ci.yml)
@@ -14,7 +16,7 @@ A lightweight Android home-screen widget for active APN, network status and Wi-F
 
 ## Installation
 
-Download the signed APK (releases before 1.6 use the former application ID) from the [latest release](https://github.com/francescodifilippo/netblem/releases/latest). Install the APK on your Android device. A SHA-256 checksum is provided alongside the APK.
+Download the signed APK (release v1.5 uses the former application ID) from the [latest release](https://github.com/francescodifilippo/netblem/releases/latest). Install the APK on your Android device. A SHA-256 checksum is provided alongside the APK.
 
 Requires Android 8.0 (API 26) or later.
 
@@ -24,6 +26,7 @@ Requires Android 8.0 (API 26) or later.
 2. Open the widget picker and find **Netblem**.
 3. Add the widget and resize it as desired.
 4. Tap it to open the system APN settings.
+5. Tap the gear or launch Netblem to customize APN colors using the palette or color wheel.
 
 Android controls access to cellular network information. If the current APN is unavailable, the widget displays a dash. Availability may vary by device, Android version and network connection. Netblem does not modify APN settings directly.
 
