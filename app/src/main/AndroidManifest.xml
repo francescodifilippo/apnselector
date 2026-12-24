@@ -25,8 +25,7 @@
                 android:resource="@xml/apn_single_widget_info" />
         </receiver>
 
-        <activity android:name=".ColorsActivity" android:exported="false" android:taskAffinity="net.difilippo.netblem.colors" android:excludeFromRecents="true" android:theme="@style/Theme.NetblemColors" />
-        <activity android:name=".DiagnosticsActivity" android:exported="true">
+        <activity android:name=".ColorsActivity" android:exported="true" android:taskAffinity="net.difilippo.netblem.colors" android:theme="@style/Theme.NetblemColors">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

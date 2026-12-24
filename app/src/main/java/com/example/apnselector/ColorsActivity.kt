@@ -92,6 +92,6 @@ class ColorsActivity : AppCompatActivity() {
             WidgetState.prefs(this).edit().remove(key()).apply()
             WidgetUpdateHelper.requestBroadcast(this); render()
         })
-        root.addView(button("Diagnostics") { startActivity(Intent(this,DiagnosticsActivity::class.java)) })
+        root.addView(button("Privacy policy") { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://francescodifilippo.github.io/Netblem/privacy/"))) })
     }
 }
