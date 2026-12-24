@@ -34,6 +34,10 @@ class ColorsActivity : AppCompatActivity() {
         render()
     }
     private fun key() = selected?.let { "color:"+it } ?: "fallback"
+    private fun persist(color: Int) {
+        WidgetState.prefs(this).edit().putInt(key(),color).apply()
+        WidgetUpdateHelper.requestBroadcast(this)
+    }
     private fun save(color: Int) {
         WidgetState.prefs(this).edit().putInt(key(),color).apply()
         WidgetUpdateHelper.requestBroadcast(this)
@@ -68,11 +72,21 @@ class ColorsActivity : AppCompatActivity() {
             },LinearLayout.LayoutParams(0,dp(52),1f))
             root.addView(row)
         }
-        val hex=EditText(this).apply { isSingleLine=true; hint="#RRGGBB"; setText(String.format("#%06X",color and 0xffffff)) }
-        root.addView(hex)
-        root.addView(button("Apply RGB / HEX") {
-            val value=ColorContrast.parse(hex.text.toString())
-            if(value==null) hex.error="Use six hexadecimal digits" else save(value)
+        root.addView(label("Custom color"))
+        val wheel=ColorWheel(this,color)
+        root.addView(wheel,LinearLayout.LayoutParams(-1,dp(240)))
+        val brightness=SeekBar(this).apply { max=100; progress=(wheel.brightness*100).toInt(); contentDescription="Brightness" }
+        root.addView(label("Brightness"))
+        root.addView(brightness)
+        fun previewColor(value:Int) {
+            card.setCardBackgroundColor(value)
+            for(i in 0 until preview.childCount) (preview.getChildAt(i) as TextView).setTextColor(ColorContrast.foreground(value))
+        }
+        wheel.changed={ value, done -> previewColor(value); if(done) persist(value) }
+        brightness.setOnSeekBarChangeListener(object:SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(bar:SeekBar?,p:Int,fromUser:Boolean) { if(fromUser) { wheel.brightness=p/100f; previewColor(wheel.color()) } }
+            override fun onStartTrackingTouch(bar:SeekBar?) {}
+            override fun onStopTrackingTouch(bar:SeekBar?) { persist(wheel.color()) }
         })
         root.addView(button("Reset selected color") {
             WidgetState.prefs(this).edit().remove(key()).apply()

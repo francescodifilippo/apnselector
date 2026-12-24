@@ -47,7 +47,7 @@ class ApnSettingsActivity : Activity() {
             val mutability = if (!collection) PendingIntent.FLAG_IMMUTABLE
                 else if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
             return PendingIntent.getActivity(context, id,
-                Intent(context, ApnSettingsActivity::class.java),
+                Intent(context, ApnSettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
                 PendingIntent.FLAG_UPDATE_CURRENT or mutability)
         }
     }

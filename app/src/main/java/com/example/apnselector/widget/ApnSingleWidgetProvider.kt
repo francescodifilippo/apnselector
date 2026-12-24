@@ -38,7 +38,7 @@ class ApnSingleWidgetProvider : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.widget_single_root, ApnSettingsActivity.pendingIntent(context, id))
             views.setInt(R.id.widget_settings,"setColorFilter",fg)
             views.setOnClickPendingIntent(R.id.widget_settings, android.app.PendingIntent.getActivity(context,id,
-                android.content.Intent(context,com.example.apnselector.ColorsActivity::class.java),
+                android.content.Intent(context,com.example.apnselector.ColorsActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK),
                 android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE))
             manager.updateAppWidget(id, views)
         }
