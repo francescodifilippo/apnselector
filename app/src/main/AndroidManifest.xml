@@ -25,6 +25,7 @@
                 android:resource="@xml/apn_single_widget_info" />
         </receiver>
 
+        <activity android:name=".ColorsActivity" android:exported="false" android:theme="@style/Theme.NetblemColors" />
         <activity android:name=".DiagnosticsActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
