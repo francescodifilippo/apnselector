@@ -10,6 +10,7 @@ import com.example.apnselector.widget.ApnSingleWidgetProvider
 import java.util.concurrent.Executors
 
 object WidgetUpdateHelper {
+    private val cachedRetry = CachedRetryGate()
     private val worker = Executors.newSingleThreadExecutor()
 
     fun refresh(context: Context, pending: BroadcastReceiver.PendingResult? = null) {
@@ -25,10 +26,16 @@ object WidgetUpdateHelper {
                 val singles = manager.getAppWidgetIds(ComponentName(app, ApnSingleWidgetProvider::class.java))
                 if (singles.isEmpty()) return
                 val snapshot = CellularApnProbe.resolve(app, force)
+                val state = com.example.apnselector.data.WidgetState.read(app, snapshot)
+                if (cachedRetry.transition(state.cached)) RefreshWorker.retryCached(app)
                 singles.forEach { id -> runCatching { ApnSingleWidgetProvider.updateWidget(app, manager, id, snapshot) }.onFailure { android.util.Log.w("ApnWidget", "Single update failed", it) } }
             } catch (e: Exception) {
                 android.util.Log.w("ApnWidget", "Refresh failed", e)
             }
+    }
+
+    fun monitorRefresh(context: Context, valid: () -> Boolean) {
+        worker.execute { if (valid()) refreshNow(context.applicationContext, true) }
     }
 
     fun requestBroadcast(context: Context) {

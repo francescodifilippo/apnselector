@@ -23,6 +23,7 @@ class ApnSettingsActivity : Activity() {
         }
         try {
             startActivityForResult(apnIntent, 1)
+            com.example.apnselector.util.SettingsMonitor.start(applicationContext)
         } catch (_: ActivityNotFoundException) {
             Toast.makeText(this, "APN settings unavailable on this device", Toast.LENGTH_LONG).show()
             finish()
@@ -35,6 +36,7 @@ class ApnSettingsActivity : Activity() {
     @Deprecated("Activity result used to refresh widgets upon return from system settings")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        com.example.apnselector.util.SettingsMonitor.stop()
         com.example.apnselector.util.RefreshWorker.afterSettings(this)
         finish()
     }

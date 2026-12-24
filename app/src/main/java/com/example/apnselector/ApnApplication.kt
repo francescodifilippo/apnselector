@@ -19,6 +19,7 @@ class ApnApplication : Application() {
         val update = Runnable { WidgetUpdateHelper.requestBroadcast(this) }
         fun changed() {
             if (com.example.apnselector.util.CellularApnProbe.suppressNetworkEvents()) return
+            com.example.apnselector.util.SettingsMonitor.networkChanged()
             handler.removeCallbacks(update)
             handler.postDelayed(update, 500)
             RefreshWorker.followUp(this)
